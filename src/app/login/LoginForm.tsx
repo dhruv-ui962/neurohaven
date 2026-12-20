@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { signUpConfirmed } from "./actions";
 
 export default function LoginForm() {
   const params = useSearchParams();
@@ -19,6 +20,16 @@ export default function LoginForm() {
     setBusy(true);
     setError(null);
     setInfo(null);
+    if (mode === "signup") {
+      const res = await signUpConfirmed(email, password);
+      if (!res.fallback) {
+        setBusy(false);
+        if (res.error) return setError(res.error);
+        router.push("/onboarding");
+        router.refresh();
+        return;
+      }
+    }
     const supabase = createClient();
     const { data, error } =
       mode === "signup"
