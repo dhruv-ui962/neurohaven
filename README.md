@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuroHaven
 
-## Getting Started
+**Playdates where your kid can actually relax.** NeuroHaven matches parents of neurodivergent children with compatible families nearby, then helps them book a sensory-friendly space together and split the cost.
 
-First, run the development server:
+Built for [GenHacks 2026](https://genhacks-open.devpost.com/), Healthcare & Environmental track.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What it does
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Play profile, not a diagnosis.** Parents describe their child's interests, noise and group-size tolerance, communication style and what they find hard.
+2. **Compatibility matching.** Families are ranked by shared interests, sensory fit, age and distance. Gemini writes a short, warm explanation of why two kids might click. Only ages, interests and sensory preferences are sent to the AI, never names or locations.
+3. **Mutual connect and chat.** You can chat once both families say yes.
+4. **Sensory-rated spaces.** Therapy rooms, gardens and studios are rated for noise, lighting, quiet corners, fencing and sensory equipment.
+5. **Split booking.** Book a private slot, invite your families, and the cost splits automatically.
+6. **Verification without storing documents.** Only verified families can book. Verification is designed to come from a clinician, therapist or school confirming directly, so NeuroHaven never stores medical records. (In this demo it's simulated with a button.)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 (App Router, server actions) · Supabase (Postgres, Auth, row-level security) · Google Gemini API · Tailwind CSS · Vercel
 
-## Learn More
+## Run it yourself
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a Supabase project. In **SQL Editor**, run `supabase/01_schema.sql`, then `supabase/02_seed.sql`.
+2. In Supabase, go to **Authentication → Sign In / Providers → Email** and turn off **Confirm email** (so demo sign-ups work instantly).
+3. Copy `.env.example` to `.env.local` and fill in the values.
+4. `npm install && npm run dev`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The seed data (30 families, 10 spaces in Bengaluru) is fictional. Demo families accept connection requests, reply in chat and pay their share instantly so the full flow can be shown.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Built with AI assistance
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was built with help from Claude Code.
