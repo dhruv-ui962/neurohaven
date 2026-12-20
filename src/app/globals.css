@@ -37,7 +37,7 @@ body {
 
 @layer components {
   .card {
-    @apply rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 backdrop-blur-xl transition duration-300;
+    @apply rounded-3xl bg-[#111119]/85 p-6 ring-1 ring-white/10 transition duration-300;
     animation: rise 0.5s ease-out both;
   }
   a.card:hover, .card-hover:hover { @apply -translate-y-1 bg-white/[0.07] ring-brand/40 shadow-[0_10px_40px_-10px_rgba(167,139,250,0.35)]; }
@@ -58,21 +58,15 @@ select.input option { background: #12121a; }
   --font-display: var(--font-unbounded), var(--font-geist-sans), sans-serif;
 }
 
-@keyframes wave-drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-1600px); }
-}
-.wave-drift { animation: wave-drift 40s linear infinite; will-change: transform; }
-.wave-parallax { transform: translateY(calc(var(--sy, 0) * var(--p) * -1px)); }
 
-.reveal { opacity: 0; transform: translateY(40px); filter: blur(6px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease; }
-.reveal.is-shown { opacity: 1; transform: none; filter: none; }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.is-shown { opacity: 1; transform: none; }
 
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
-.page-in { animation: page-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.page-in { animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
@@ -80,8 +74,7 @@ html { scroll-behavior: smooth; }
 
 /* Calm mode: respect the OS "reduce motion" setting, important for sensory-sensitive users. */
 @media (prefers-reduced-motion: reduce) {
-  .wave-drift, .card, .page-in { animation: none !important; }
-  .wave-parallax { transform: none; }
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .card, .page-in { animation: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }

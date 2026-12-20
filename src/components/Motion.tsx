@@ -2,27 +2,6 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Publishes the scroll position as the CSS variable --sy, used for parallax. */
-export function ScrollVar() {
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      document.documentElement.style.setProperty("--sy", String(window.scrollY));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  return null;
-}
-
 /** Fades and lifts its children into view as they scroll on screen. */
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);

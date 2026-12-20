@@ -1,128 +1,179 @@
-// Silky layered waves, drawn as SVG. Each band is a filled wave plus fine "thread" lines
-// for a fabric-like sheen. Bands drift sideways (CSS) and move at different speeds on scroll.
+"use client";
 
-const W = 1600;
-const H = 1000;
+import { useEffect, useRef } from "react";
+
+// Silky, flowing waves drawn on a <canvas>. Every frame each band's shape is recomputed from
+// a few sine waves moving at different speeds, so the waves roll and breathe rather than slide.
+// The animation pauses when off screen or in a background tab, and is static for reduced motion.
 
 type Band = {
-  y: number; // base height (0–1 of H)
-  amp: number;
-  cycles: [number, number]; // whole cycles across W so the wave tiles seamlessly
+  y: number; // base height, 0–1 of canvas height
+  amp: number; // px
+  k: [number, number, number]; // wave cycles across ~1600px
+  speed: [number, number, number]; // radians per second for each component
   phase: number;
   from: string;
   to: string;
-  speed: number; // seconds per drift loop
-  parallax: number; // scroll factor
-  lines: number;
+  parallax: number; // how much the band moves with page scroll
+  threads: number;
 };
 
-function edge(b: Band, t: number, x: number) {
-  const k = (2 * Math.PI) / W;
-  return (
-    b.y * H +
-    b.amp * Math.sin(k * b.cycles[0] * x + b.phase + t * 0.6) +
-    b.amp * 0.45 * Math.sin(k * b.cycles[1] * x + b.phase * 1.7 - t * 0.9)
-  );
-}
-
-function wavePath(b: Band, t = 0, offset = 0, closed = true) {
-  const step = 32;
-  let d = "";
-  for (let x = 0; x <= W * 2; x += step) {
-    const y = edge(b, t, x) + offset;
-    d += `${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`;
-  }
-  return closed ? `${d}L${W * 2},${H * 1.4}L0,${H * 1.4}Z` : d;
-}
-
-const HERO_BANDS: Band[] = [
-  { y: 0.18, amp: 46, cycles: [1, 3], phase: 0.4, from: "#2a1b5c", to: "#120c2a", speed: 60, parallax: 0.05, lines: 10 },
-  { y: 0.32, amp: 60, cycles: [2, 1], phase: 2.1, from: "#4c2a9e", to: "#1c1240", speed: 48, parallax: 0.1, lines: 12 },
-  { y: 0.46, amp: 70, cycles: [1, 2], phase: 4.0, from: "#8b6cf0", to: "#3b2380", speed: 40, parallax: 0.16, lines: 14 },
-  { y: 0.58, amp: 64, cycles: [2, 3], phase: 1.2, from: "#c4b5fd", to: "#6d4fd8", speed: 34, parallax: 0.22, lines: 14 },
-  { y: 0.7, amp: 56, cycles: [1, 3], phase: 3.3, from: "#7ee0d0", to: "#2f6f8f", speed: 30, parallax: 0.3, lines: 12 },
-  { y: 0.82, amp: 50, cycles: [2, 1], phase: 5.1, from: "#3b2380", to: "#0d0a1c", speed: 26, parallax: 0.38, lines: 10 },
-  { y: 0.93, amp: 40, cycles: [1, 2], phase: 0.9, from: "#17112f", to: "#07070b", speed: 22, parallax: 0.46, lines: 8 },
+const HERO: Band[] = [
+  { y: 0.14, amp: 44, k: [1, 2.3, 0.6], speed: [0.35, -0.5, 0.22], phase: 0.4, from: "#2d1d63", to: "#0f0a24", parallax: 0.04, threads: 8 },
+  { y: 0.28, amp: 58, k: [1.6, 0.8, 2.7], speed: [-0.42, 0.3, 0.6], phase: 2.1, from: "#4f2ca6", to: "#1a1140", parallax: 0.08, threads: 10 },
+  { y: 0.42, amp: 66, k: [1.1, 2.2, 0.5], speed: [0.5, -0.36, 0.25], phase: 4.0, from: "#8f6ff3", to: "#36207a", parallax: 0.13, threads: 12 },
+  { y: 0.55, amp: 62, k: [1.9, 0.9, 3.1], speed: [-0.55, 0.42, -0.3], phase: 1.2, from: "#cdbffe", to: "#6a4ad6", parallax: 0.18, threads: 14 },
+  { y: 0.67, amp: 56, k: [1.3, 2.6, 0.7], speed: [0.6, -0.48, 0.33], phase: 3.3, from: "#86e8d8", to: "#2c6a8c", parallax: 0.24, threads: 12 },
+  { y: 0.79, amp: 50, k: [2.1, 1.0, 2.9], speed: [-0.5, 0.38, 0.28], phase: 5.1, from: "#4a2c96", to: "#120d28", parallax: 0.3, threads: 10 },
+  { y: 0.9, amp: 40, k: [1.2, 2.4, 0.8], speed: [0.45, -0.3, 0.2], phase: 0.9, from: "#1c1438", to: "#07070b", parallax: 0.36, threads: 6 },
 ];
 
-export function WaveField({
-  bands = HERO_BANDS,
-  className = "",
-  id = "hero",
-  stretch = false,
-  parallax = true,
-}: {
-  bands?: Band[];
-  className?: string;
-  id?: string;
-  stretch?: boolean;
-  parallax?: boolean;
-}) {
-  return (
-    <svg
-      aria-hidden
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio={stretch ? "none" : "xMidYMid slice"}
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
-    >
-      <defs>
-        {bands.map((b, i) => (
-          <linearGradient key={i} id={`${id}-g${i}`} x1="0" y1="0" x2="0.15" y2="1">
-            <stop offset="0" stopColor={b.from} />
-            <stop offset="0.12" stopColor={b.from} stopOpacity="0.92" />
-            <stop offset="0.5" stopColor={b.to} />
-          </linearGradient>
-        ))}
-        <filter id={`${id}-shadow`} x="-5%" y="-20%" width="110%" height="140%">
-          <feGaussianBlur stdDeviation="14" />
-        </filter>
-        <filter id={`${id}-soft`}>
-          <feGaussianBlur stdDeviation="2.2" />
-        </filter>
-        <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#fff" stopOpacity="1" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {bands.map((b, i) => (
-        <g key={i} className="wave-parallax" style={{ ["--p" as string]: parallax ? b.parallax : 0 }}>
-          <g className="wave-drift" style={{ animationDuration: `${b.speed}s`, animationDirection: i % 2 ? "reverse" : "normal" }}>
-            {/* soft shadow under the crest gives each fold depth */}
-            <path d={wavePath(b, 0, -10)} fill="#000" fillOpacity="0.55" filter={`url(#${id}-shadow)`} />
-            <g filter={i < 2 ? `url(#${id}-soft)` : undefined}>
-              <path d={wavePath(b)} fill={`url(#${id}-g${i})`} />
-              {Array.from({ length: b.lines * 2 }, (_, j) => (
-                <path
-                  key={j}
-                  d={wavePath(b, j * 0.035, j * 3.2 + 1, false)}
-                  fill="none"
-                  stroke="#fff"
-                  strokeOpacity={j === 0 ? 0.35 : Math.max(0.015, 0.14 - j * 0.0045)}
-                  strokeWidth={j === 0 ? 1.2 : 0.6}
-                />
-              ))}
-            </g>
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
+const RIBBON: Band[] = [
+  { y: 0.32, amp: 30, k: [1.2, 2.5, 0.6], speed: [0.45, -0.35, 0.25], phase: 1.0, from: "#7a5ae6", to: "#140d30", parallax: 0, threads: 10 },
+  { y: 0.5, amp: 26, k: [1.8, 0.9, 2.8], speed: [-0.5, 0.4, 0.3], phase: 3.0, from: "#86e8d8", to: "#1d2a4c", parallax: 0, threads: 10 },
+  { y: 0.68, amp: 22, k: [1.4, 2.2, 0.7], speed: [0.4, -0.3, 0.2], phase: 4.6, from: "#3b2380", to: "#07070b", parallax: 0, threads: 6 },
+];
+
+export function WaveField({ variant = "hero", className = "" }: { variant?: "hero" | "ribbon" | "outro"; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext("2d")!;
+    const bands = variant === "ribbon" ? RIBBON : HERO;
+    const useParallax = variant === "hero";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let raf = 0;
+    let visible = true;
+    const start = performance.now() - 8000; // start mid-motion, not at a flat frame
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const step = 14;
+    const ys = new Float32Array(Math.ceil(4000 / step) + 2);
+
+    const draw = (now: number) => {
+      const t = (now - start) / 1000;
+      const scroll = useParallax ? window.scrollY : 0;
+      ctx.clearRect(0, 0, w, h);
+      const scale = 1600;
+      const n = Math.ceil(w / step) + 1;
+
+      bands.forEach((b, i) => {
+        const breathe = 1 + 0.28 * Math.sin(t * 0.5 + i * 0.9); // amplitude swells and settles
+        const bob = Math.sin(t * 0.6 + i * 1.3) * (h * 0.012); // gentle rise and fall
+        const base = b.y * h + bob - scroll * b.parallax;
+        const amp = b.amp * (h / 900 + 0.3) * breathe;
+        let minY = Infinity;
+        for (let j = 0; j < n; j++) {
+          const x = j * step;
+          const u = (x / scale) * Math.PI * 2;
+          const y =
+            base +
+            amp * Math.sin(u * b.k[0] + b.phase + t * b.speed[0]) +
+            amp * 0.5 * Math.sin(u * b.k[1] + b.phase * 1.7 + t * b.speed[1]) +
+            amp * 0.25 * Math.sin(u * b.k[2] - b.phase + t * b.speed[2]);
+          ys[j] = y;
+          if (y < minY) minY = y;
+        }
+
+        const trace = (offset: number) => {
+          ctx.beginPath();
+          ctx.moveTo(0, ys[0] + offset);
+          for (let j = 1; j < n; j++) {
+            const x0 = (j - 1) * step;
+            const x1 = j * step;
+            ctx.quadraticCurveTo(x0, ys[j - 1] + offset, (x0 + x1) / 2, (ys[j - 1] + ys[j]) / 2 + offset);
+          }
+          ctx.lineTo(n * step, ys[n - 1] + offset);
+        };
+
+        // Soft shadow above the crest so each fold has depth.
+        for (const [off, a] of [[-22, 0.05], [-17, 0.06], [-13, 0.07], [-9, 0.08], [-6, 0.09], [-3, 0.1]] as const) {
+          trace(off);
+          ctx.lineTo(w, h + 40);
+          ctx.lineTo(0, h + 40);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(0,0,0,${a})`;
+          ctx.fill();
+        }
+
+        // Band body.
+        const g = ctx.createLinearGradient(0, minY, 0, minY + h * 0.45);
+        g.addColorStop(0, b.from);
+        g.addColorStop(1, b.to);
+        trace(0);
+        ctx.lineTo(w, h + 40);
+        ctx.lineTo(0, h + 40);
+        ctx.closePath();
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        // Fine silky threads following the surface.
+        ctx.strokeStyle = "#fff";
+        for (let k = 0; k < b.threads; k++) {
+          ctx.globalAlpha = k === 0 ? 0.32 : Math.max(0.02, 0.12 - k * 0.008);
+          ctx.lineWidth = k === 0 ? 1.1 : 0.6;
+          trace(k * 3.4 + 0.5);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      });
+    };
+
+    const loop = (now: number) => {
+      draw(now);
+      raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+    };
+    const play = () => {
+      if (!raf && visible && !document.hidden && !reduce) raf = requestAnimationFrame(loop);
+    };
+
+    resize();
+    draw(performance.now());
+    const ro = new ResizeObserver(() => {
+      resize();
+      draw(performance.now());
+    });
+    ro.observe(canvas);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      play();
+    });
+    io.observe(canvas);
+    const onVis = () => play();
+    document.addEventListener("visibilitychange", onVis);
+    play();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [variant]);
+
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />;
 }
 
-/** A thin flowing ribbon used between sections so they melt into each other. */
+/** A flowing ribbon between sections so they melt into each other. */
 export function WaveDivider({ flip = false }: { flip?: boolean }) {
-  const bands: Band[] = [
-    { y: 0.3, amp: 90, cycles: [1, 2], phase: 1.0, from: "#6d4fd8", to: "#120c2a", speed: 40, parallax: 0, lines: 10 },
-    { y: 0.48, amp: 80, cycles: [2, 1], phase: 3.0, from: "#7ee0d0", to: "#1f2a4a", speed: 32, parallax: 0, lines: 10 },
-    { y: 0.66, amp: 70, cycles: [1, 3], phase: 4.6, from: "#3b2380", to: "#07070b", speed: 26, parallax: 0, lines: 8 },
-  ];
   return (
-    <div
-      className={`relative h-56 w-full overflow-hidden md:h-72 ${flip ? "rotate-180" : ""}`}
-      style={{ maskImage: "linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent)" }}
-    >
-      <WaveField bands={bands} id={flip ? "divb" : "diva"} stretch />
+    <div className={`relative h-56 w-full overflow-hidden md:h-72 ${flip ? "-scale-x-100" : ""}`}>
+      <WaveField variant="ribbon" />
+      <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-background" />
     </div>
   );
 }

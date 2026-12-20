@@ -14,11 +14,9 @@ export default function Home() {
     // Break out of the page container so the waves run edge to edge.
     <div className="relative left-1/2 -mt-24 w-screen -translate-x-1/2">
       {/* 1. Hero */}
-      <section
-        className="relative flex h-[100svh] min-h-[640px] items-center justify-center overflow-hidden"
-        style={{ maskImage: "linear-gradient(to bottom, #000 80%, transparent)" }}
-      >
+      <section className="relative flex h-[100svh] min-h-[640px] items-center justify-center overflow-hidden">
         <WaveField />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,7,11,0.55),transparent_65%)]" />
         <div className="relative z-10 flex flex-col items-center px-4 text-center">
           <div className="flex items-center gap-4 md:gap-6">
@@ -28,7 +26,7 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg text-white/80 md:text-xl">Playdates where your kid can actually relax.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/login?mode=signup" className="btn">Find your families</Link>
-            <Link href="/login" className="btn-ghost bg-black/30 backdrop-blur">I have an account</Link>
+            <Link href="/login" className="btn-ghost bg-black/40">I have an account</Link>
           </div>
         </div>
         <a href="#story" aria-label="Scroll down" className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-white/60 [animation:bob_2.4s_ease-in-out_infinite]">
@@ -150,11 +148,10 @@ export default function Home() {
       </section>
 
       {/* 6. Closing call to action, waves rising again */}
-      <section
-        className="relative flex min-h-[80vh] items-center justify-center overflow-hidden"
-        style={{ maskImage: "linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent)" }}
-      >
-        <WaveField id="outro" parallax={false} />
+      <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden">
+        <WaveField variant="outro" />
+        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-background to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,7,11,0.6),transparent_70%)]" />
         <Reveal className="relative z-10 px-6 text-center">
           <h2 className="font-display text-4xl md:text-6xl">Find your people.</h2>
