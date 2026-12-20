@@ -19,8 +19,8 @@ async function Nav() {
   let signedIn = false;
   if (supabaseConfigured) {
     const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    signedIn = Boolean(data.user);
+    const { data } = await supabase.auth.getClaims();
+    signedIn = Boolean(data?.claims?.sub);
   }
   return (
     <header className="fixed inset-x-0 top-0 z-30 px-4 pt-4">

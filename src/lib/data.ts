@@ -5,10 +5,10 @@ import type { Family } from "./types";
 /** Returns the signed-in user's family (with children), redirecting if not signed in / not onboarded. */
 export async function requireFamily(opts: { allowMissing?: boolean } = {}) {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+  if (!userId) redirect("/login");
+  const user = { id: userId };
   const { data: family } = await supabase
     .from("families")
     .select("*, children(*)")
