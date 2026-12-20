@@ -19,8 +19,8 @@ Next.js 16 (App Router, server actions) · Supabase (Postgres, Auth, row-level s
 
 ## Run it yourself
 
-1. Create a Supabase project. In **SQL Editor**, run `supabase/01_schema.sql`, then `supabase/02_seed.sql`.
-2. In Supabase, go to **Authentication → Sign In / Providers → Email** and turn off **Confirm email** (so demo sign-ups work instantly).
+1. Create a Supabase project. In **SQL Editor**, run `supabase/01_schema.sql`, `supabase/02_seed.sql`, then `supabase/03_grants.sql`.
+2. In Supabase, go to **Authentication → Sign In / Providers → Email** and make sure **Enable Email provider** is on and turn off **Confirm email** (so demo sign-ups work instantly).
 3. Copy `.env.example` to `.env.local` and fill in the values.
 4. `npm install && npm run dev`
 
