@@ -15,8 +15,12 @@ export type MatchResult = {
   family: Family;
   score: number;
   sharedInterests: string[];
+  /** Topics they've lived through that you want to learn about. */
+  canHelpYou: string[];
+  /** Topics you could help them with. */
+  youCanHelp: string[];
   km: number | null;
-  breakdown: { interests: number; sensory: number; age: number; distance: number };
+  breakdown: { interests: number; sensory: number; age: number; distance: number; parents: number };
 };
 
 function childScore(a: Child, b: Child) {
@@ -43,17 +47,24 @@ export function scoreFamilies(me: Family, other: Family): MatchResult {
       if (s.interests + s.sensory + s.age > best.interests + best.sensory + best.age) best = s;
     }
   }
-  const score = Math.round(Math.min(100, best.interests + best.sensory + best.age + distance));
+  const canHelpYou = (other.can_share ?? []).filter((t) => (me.want_to_learn ?? []).includes(t));
+  const youCanHelp = (me.can_share ?? []).filter((t) => (other.want_to_learn ?? []).includes(t));
+  const parents = Math.min(15, canHelpYou.length * 6 + youCanHelp.length * 3);
+  // Kids' fit is weighted most; the parents' side adds up to 15 points.
+  const score = Math.round(Math.min(99, (best.interests + best.sensory + best.age) * 0.85 + distance + parents));
   return {
     family: other,
     score,
     sharedInterests: best.shared,
+    canHelpYou,
+    youCanHelp,
     km: km == null ? null : Math.round(km * 10) / 10,
     breakdown: {
       interests: Math.round(best.interests),
       sensory: Math.round(best.sensory),
       age: Math.round(best.age),
       distance: Math.round(distance),
+      parents,
     },
   };
 }

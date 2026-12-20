@@ -53,8 +53,8 @@ export default async function Chat({ params }: { params: Promise<{ id: string }>
             {kid.avoid.length > 0 && <p className="text-white/60">Finds hard: {kid.avoid.join(", ")}</p>}
           </div>
         )}
-        <Link href="/spaces" className="btn w-full">Plan a playdate together</Link>
-        <p className="text-xs text-white/50">Tip: for a first meetup, pick a staffed space and keep it short.</p>
+        <Link href="/spaces" className="btn w-full">Plan a meetup together</Link>
+        <p className="text-xs text-white/50">Tip: for a first meetup, pick a staffed space and keep it short. Kids play, parents talk.</p>
       </aside>
     </div>
   );

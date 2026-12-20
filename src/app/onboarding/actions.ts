@@ -27,21 +27,33 @@ export async function saveProfile(formData: FormData) {
     lat: lat + (Math.random() - 0.5) * 0.01,
     lng: lng + (Math.random() - 0.5) * 0.01,
     bio: String(formData.get("bio") || "").trim().slice(0, 300) || null,
+    can_share: formData.getAll("can_share").map(String).slice(0, 12),
+    want_to_learn: formData.getAll("want_to_learn").map(String).slice(0, 12),
   };
 
   let familyId = existing?.id as string | undefined;
   if (familyId) {
     const verification =
       existing!.verification === "community" && wantsVerify ? "pending" : existing!.verification;
-    const { error } = await supabase.from("families").update({ ...familyFields, verification }).eq("id", familyId);
+    let { error } = await supabase.from("families").update({ ...familyFields, verification }).eq("id", familyId);
+    if (error && /can_share|want_to_learn/.test(error.message)) {
+      // Parent-topic columns not added yet (05_parent_topics.sql): save the rest.
+      const { can_share: _a, want_to_learn: _b, ...rest } = familyFields;
+      ({ error } = await supabase.from("families").update({ ...rest, verification }).eq("id", familyId));
+    }
     if (error) throw new Error(error.message);
   } else {
-    const { data, error } = await supabase
+    const verification = wantsVerify ? "pending" : "community";
+    let { data, error } = await supabase
       .from("families")
-      .insert({ ...familyFields, user_id: user.id, verification: wantsVerify ? "pending" : "community" })
+      .insert({ ...familyFields, user_id: user.id, verification })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error && /can_share|want_to_learn/.test(error.message)) {
+      const { can_share: _a, want_to_learn: _b, ...rest } = familyFields;
+      ({ data, error } = await supabase.from("families").insert({ ...rest, user_id: user.id, verification }).select("id").single());
+    }
+    if (error || !data) throw new Error(error?.message ?? "Could not save your family");
     familyId = data.id;
   }
 

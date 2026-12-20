@@ -1,6 +1,6 @@
 # NeuroHaven
 
-**Playdates where your kid can actually relax.** NeuroHaven matches parents of neurodivergent children with compatible families nearby, then helps them book a sensory-friendly space together and split the cost.
+**Where neurodivergent kids find friends who get them, and their parents find people who've been there.** NeuroHaven matches families of neurodivergent children so the kids can build friendships with peers who think like them, and the parents can learn from parents facing the same challenges. Families then meet up in calm, sensory-friendly spaces and split the cost.
 
 Built for [GenHacks 2026](https://genhacks-open.devpost.com/), Healthcare & Environmental track.
 

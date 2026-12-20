@@ -1,6 +1,6 @@
 import SubmitButton from "@/components/SubmitButton";
 import { requireFamily } from "@/lib/data";
-import { AVOID, COMMUNICATION, INTERESTS } from "@/lib/types";
+import { AVOID, COMMUNICATION, INTERESTS, PARENT_TOPICS } from "@/lib/types";
 import { NEIGHBOURHOODS } from "@/lib/places";
 import { crowdLabel, noiseLabel } from "@/lib/match";
 import { saveProfile, simulateVerification } from "./actions";
@@ -15,7 +15,7 @@ export default async function Onboarding() {
       <div>
         <h1 className="text-4xl font-bold tracking-tight">{family ? "Your family profile" : "Let's set up your family"}</h1>
         <p className="mt-1 text-white/60">
-          This takes about two minutes. We use it to find families your kid is likely to click with.
+          This takes about two minutes. We use it to find kids your child is likely to click with, and parents you can learn from.
         </p>
       </div>
 
@@ -35,7 +35,10 @@ export default async function Onboarding() {
 
       <form action={saveProfile} className="space-y-6">
         <section className="card space-y-4">
-          <h2 className="text-lg font-semibold">About you</h2>
+          <div>
+            <h2 className="text-lg font-semibold">About you</h2>
+            <p className="text-sm text-white/60">NeuroHaven connects parents too, so you can learn from people who&apos;ve been there.</p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="parent_name">Your first name</label>
@@ -54,6 +57,22 @@ export default async function Onboarding() {
             <label className="label" htmlFor="bio">A line about your family (optional)</label>
             <input id="bio" name="bio" className="input" maxLength={300} defaultValue={family?.bio ?? ""} placeholder="We love quiet mornings and Lego marathons." />
           </div>
+          <fieldset>
+            <legend className="label">I&apos;d love advice from other parents on</legend>
+            <div className="flex flex-wrap gap-2">
+              {PARENT_TOPICS.map((t) => (
+                <Toggle key={t} name="want_to_learn" value={t} checked={family?.want_to_learn?.includes(t)} />
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="label">I&apos;ve been through this and can share what worked</legend>
+            <div className="flex flex-wrap gap-2">
+              {PARENT_TOPICS.map((t) => (
+                <Toggle key={t} name="can_share" value={t} checked={family?.can_share?.includes(t)} tone="sun" />
+              ))}
+            </div>
+          </fieldset>
         </section>
 
         <section className="card space-y-5">

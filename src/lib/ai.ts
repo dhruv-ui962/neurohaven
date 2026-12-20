@@ -37,7 +37,7 @@ export async function whyTheyMatch(a: Child, b: Child, shared: string[]) {
     const ai = new GoogleGenAI({ apiKey });
     const res = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-      contents: `You help parents of neurodivergent children find playdate matches. In at most two short, warm sentences (under 40 words total), tell a parent why their child and another child might enjoy a playdate together, and suggest one activity they could share. Be specific, never clinical, no diagnoses, no emojis.
+      contents: `You help neurodivergent children find friends who understand them. In at most two short, warm sentences (under 40 words total), tell a parent why their child and another child might click and enjoy spending time together, and suggest one activity they could share at a meetup. Be specific, never clinical, no diagnoses, no emojis.
 
 Their child: ${describe(a)}
 Other child: ${describe(b)}`,

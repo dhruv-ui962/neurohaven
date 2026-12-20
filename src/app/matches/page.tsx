@@ -39,10 +39,10 @@ export default async function Matches() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">Families for {myChild.first_name}</h1>
+        <h1 className="text-4xl font-bold tracking-tight">Families for you and {myChild.first_name}</h1>
         <p className="mt-1 text-white/60">
-          Ranked by shared interests, sensory fit, age and distance. Connect with anyone who looks right, and you can
-          chat once you both say yes.
+          Kids who are likely to click, and parents you can learn from. Ranked by shared interests, sensory fit, age,
+          distance and what you each want to talk about. You can chat once you both say yes.
         </p>
       </div>
 
@@ -104,6 +104,13 @@ function MatchCard({ match, mine, incoming }: { match: MatchResult; mine: Child;
       <p className="text-xs text-white/55">
         {noiseLabel(kid.noise_tolerance)} · {crowdLabel(kid.crowd_tolerance)} · {kid.communication}
       </p>
+      {(match.canHelpYou.length > 0 || match.youCanHelp.length > 0) && (
+        <div className="space-y-1 rounded-2xl bg-sun/[0.06] p-3 text-xs ring-1 ring-sun/15">
+          <p className="font-semibold uppercase tracking-wide text-sun/80">For you, as parents</p>
+          {match.canHelpYou.length > 0 && <p className="text-white/75">{match.family.parent_name} can share what worked for: <b className="text-white">{match.canHelpYou.join(", ")}</b></p>}
+          {match.youCanHelp.length > 0 && <p className="text-white/75">You could help with: <b className="text-white">{match.youCanHelp.join(", ")}</b></p>}
+        </div>
+      )}
       {match.family.bio && <p className="text-sm text-white/70">&ldquo;{match.family.bio}&rdquo;</p>}
       <div className="mt-auto flex gap-2 pt-2">
         <form action={skip.bind(null, match.family.id)} className="flex-1">

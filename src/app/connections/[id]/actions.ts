@@ -41,7 +41,7 @@ async function demoReply(other: Family, incoming: string) {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const res = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-      contents: `You are ${other.parent_name}, a friendly parent in ${other.neighbourhood}, Bengaluru, chatting in a playdate app for families of neurodivergent kids. Your child ${kid?.first_name ?? ""} is ${kid?.age ?? ""}, loves ${kid?.interests.join(", ")}, and finds these hard: ${kid?.avoid.join(", ")}. Reply to this message in one or two short, warm, casual sentences, like a real text. No emojis.\n\nMessage: ${incoming}`,
+      contents: `You are ${other.parent_name}, a friendly parent in ${other.neighbourhood}, Bengaluru, chatting in NeuroHaven, an app where families of neurodivergent kids meet up so the kids can make friends and the parents can swap advice. You can share what worked for you: ${(other.can_share ?? []).join(", ") || "everyday routines"}. Your child ${kid?.first_name ?? ""} is ${kid?.age ?? ""}, loves ${kid?.interests.join(", ")}, and finds these hard: ${kid?.avoid.join(", ")}. Reply to this message in one or two short, warm, casual sentences, like a real text. No emojis.\n\nMessage: ${incoming}`,
     });
     return res.text?.trim() || fallback;
   } catch {

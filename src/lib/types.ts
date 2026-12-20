@@ -24,6 +24,8 @@ export type Family = {
   bio: string | null;
   verification: Verification;
   is_demo: boolean;
+  can_share?: string[];
+  want_to_learn?: string[];
   children?: Child[];
 };
 
@@ -79,4 +81,19 @@ export const COMMUNICATION = [
   "Few words",
   "Non-speaking / uses AAC",
   "Signs or gestures",
+];
+
+export const PARENT_TOPICS = [
+  "Managing meltdowns",
+  "Sleep routines",
+  "School & IEP support",
+  "Therapies (OT, speech)",
+  "Picky eating",
+  "Screen time",
+  "Siblings",
+  "The diagnosis journey",
+  "Self-care for parents",
+  "Toilet training",
+  "Communication & AAC",
+  "Social skills",
 ];

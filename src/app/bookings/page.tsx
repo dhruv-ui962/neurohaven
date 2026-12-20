@@ -28,7 +28,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
 
   return (
     <div className="space-y-6">
-      <h1 className="text-4xl font-bold tracking-tight">Your playdates</h1>
+      <h1 className="text-4xl font-bold tracking-tight">Your meetups</h1>
       {fresh && <p className="card bg-brand/10 text-brand-light">Booked! Your families have been invited and their shares are on the way.</p>}
       {rows.length === 0 && (
         <div className="card text-white/60">

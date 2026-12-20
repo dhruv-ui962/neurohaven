@@ -10,9 +10,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "NeuroHaven: playdates that fit your kid",
+  title: "NeuroHaven: where neurodivergent families find their people",
   description:
-    "Match with families of neurodivergent kids nearby and book sensory-friendly spaces together, splitting the cost.",
+    "Neurodivergent kids meet friends who understand them, and their parents learn from parents who have been there, in calm, sensory-friendly spaces.",
 };
 
 async function Nav() {
@@ -34,7 +34,7 @@ async function Nav() {
             <Link className="rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white" href="/matches">Matches</Link>
             <Link className="rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white" href="/connections">Chats</Link>
             <Link className="rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white" href="/spaces">Spaces</Link>
-            <Link className="rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white" href="/bookings">Playdates</Link>
+            <Link className="rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white" href="/bookings">Meetups</Link>
             <Link className="hidden rounded-full px-3 py-1.5 text-white/70 transition hover:bg-white/10 hover:text-white sm:inline" href="/onboarding">Profile</Link>
           </div>
         ) : (
