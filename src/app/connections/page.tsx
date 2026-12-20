@@ -20,9 +20,9 @@ export default async function Connections() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Your families</h1>
+      <h1 className="text-4xl font-bold tracking-tight">Your families</h1>
       {accepted.length === 0 && (
-        <div className="card text-black/60">
+        <div className="card text-white/60">
           No connections yet. <Link href="/matches" className="font-semibold text-brand">Find families</Link>
         </div>
       )}
@@ -33,7 +33,7 @@ export default async function Connections() {
               <p className="font-semibold">
                 {r.other.parent_name} &amp; {r.other.children?.[0]?.first_name}, {r.other.children?.[0]?.age}
               </p>
-              <p className="text-sm text-black/55">{r.other.neighbourhood}</p>
+              <p className="text-sm text-white/55">{r.other.neighbourhood}</p>
             </div>
             <div className="flex flex-col items-end gap-1">
               <VerificationBadge level={r.other.verification} />
@@ -44,8 +44,8 @@ export default async function Connections() {
       </div>
       {waiting.length > 0 && (
         <section className="space-y-2">
-          <h2 className="font-semibold text-black/60">Waiting for them to say yes</h2>
-          <ul className="text-sm text-black/60">
+          <h2 className="font-semibold text-white/60">Waiting for them to say yes</h2>
+          <ul className="text-sm text-white/60">
             {waiting.map((r) => (
               <li key={r.id}>{r.other.parent_name} · {r.other.neighbourhood}</li>
             ))}

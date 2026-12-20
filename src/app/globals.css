@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f5f0;
-  --foreground: #1f2a2e;
+  --background: #07070b;
+  --foreground: #ececf3;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand: #2f7d74;
-  --color-brand-dark: #22605a;
-  --color-brand-soft: #e3f0ed;
-  --color-sun: #f2b65a;
+  --color-surface: #12121a;
+  --color-brand: #a78bfa;
+  --color-brand-dark: #8b5cf6;
+  --color-brand-light: #c4b5fd;
+  --color-mint: #5eead4;
+  --color-brand-soft: #1b1730;
+  --color-sun: #fbbf77;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,11 +26,29 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-@layer components {
-  .card { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-foreground ring-1 ring-black/10 transition hover:bg-black/5; }
-  .input { @apply w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
-  .label { @apply mb-1 block text-sm font-medium; }
-  .chip { @apply inline-flex items-center rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-dark; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.08); }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 backdrop-blur-xl transition duration-300;
+    animation: rise 0.5s ease-out both;
+  }
+  a.card:hover, .card-hover:hover { @apply -translate-y-1 bg-white/[0.07] ring-brand/40 shadow-[0_10px_40px_-10px_rgba(167,139,250,0.35)]; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-mint px-6 py-2.5 text-sm font-semibold text-black shadow-[0_0_24px_-6px_rgba(167,139,250,0.6)] transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_32px_-4px_rgba(94,234,212,0.6)] disabled:opacity-50 disabled:hover:scale-100;
+  }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-foreground ring-1 ring-white/15 transition duration-300 hover:bg-white/5 hover:ring-white/30; }
+  .input { @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-white/30 focus:border-brand/60 focus:ring-4 focus:ring-brand/15; }
+  .label { @apply mb-1.5 block text-sm font-medium text-white/80; }
+  .chip { @apply inline-flex items-center rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand-light ring-1 ring-brand/20; }
+  .gradient-text { @apply bg-gradient-to-r from-brand-light via-brand to-mint bg-clip-text text-transparent; }
+}
+
+select.input option { background: #12121a; }

@@ -27,9 +27,9 @@ export default async function Chat({ params }: { params: Promise<{ id: string }>
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_280px]">
       <section className="card flex h-[70vh] flex-col">
-        <div className="mb-3 flex items-center justify-between border-b border-black/5 pb-3">
+        <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
           <div>
-            <Link href="/connections" className="text-xs text-black/50">← All chats</Link>
+            <Link href="/connections" className="text-xs text-white/50">← All chats</Link>
             <h1 className="text-lg font-semibold">{other.parent_name}</h1>
           </div>
           <VerificationBadge level={other.verification} />
@@ -48,13 +48,13 @@ export default async function Chat({ params }: { params: Promise<{ id: string }>
             <div className="flex flex-wrap gap-1.5">
               {kid.interests.map((i) => <span key={i} className="chip">{i}</span>)}
             </div>
-            <p className="text-black/60">{noiseLabel(kid.noise_tolerance)} · {crowdLabel(kid.crowd_tolerance)}</p>
-            <p className="text-black/60">{kid.communication}</p>
-            {kid.avoid.length > 0 && <p className="text-black/60">Finds hard: {kid.avoid.join(", ")}</p>}
+            <p className="text-white/60">{noiseLabel(kid.noise_tolerance)} · {crowdLabel(kid.crowd_tolerance)}</p>
+            <p className="text-white/60">{kid.communication}</p>
+            {kid.avoid.length > 0 && <p className="text-white/60">Finds hard: {kid.avoid.join(", ")}</p>}
           </div>
         )}
         <Link href="/spaces" className="btn w-full">Plan a playdate together</Link>
-        <p className="text-xs text-black/50">Tip: for a first meetup, pick a staffed space and keep it short.</p>
+        <p className="text-xs text-white/50">Tip: for a first meetup, pick a staffed space and keep it short.</p>
       </aside>
     </div>
   );

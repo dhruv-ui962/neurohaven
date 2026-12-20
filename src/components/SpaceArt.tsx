@@ -1,19 +1,19 @@
 import type { Space } from "@/lib/types";
 
 const PALETTES = [
-  "from-teal-200 to-emerald-100",
-  "from-amber-200 to-orange-100",
-  "from-sky-200 to-indigo-100",
-  "from-rose-200 to-pink-100",
-  "from-lime-200 to-green-100",
+  "from-violet-500/40 via-fuchsia-500/20 to-transparent",
+  "from-teal-400/40 via-cyan-500/20 to-transparent",
+  "from-indigo-500/40 via-violet-500/20 to-transparent",
+  "from-rose-400/30 via-orange-300/20 to-transparent",
+  "from-emerald-400/30 via-teal-500/20 to-transparent",
 ];
 
 export default function SpaceArt({ space, className = "" }: { space: Space; className?: string }) {
   const idx = space.name.length % PALETTES.length;
   const icon = space.sensory_tools ? "◎" : space.fenced ? "❀" : "⌂";
   return (
-    <div className={`grid place-items-center rounded-xl bg-gradient-to-br ${PALETTES[idx]} ${className}`}>
-      <span className="text-4xl text-black/30">{icon}</span>
+    <div className={`grid place-items-center rounded-2xl bg-gradient-to-br ring-1 ring-white/10 ${PALETTES[idx]} ${className}`}>
+      <span className="text-4xl text-white/40">{icon}</span>
     </div>
   );
 }

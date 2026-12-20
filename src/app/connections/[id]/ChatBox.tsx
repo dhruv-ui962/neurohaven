@@ -26,13 +26,13 @@ export default function ChatBox({ connectionId, myFamilyId, messages, otherName 
     <>
       <div className="flex-1 space-y-2 overflow-y-auto pr-1">
         {messages.length === 0 && (
-          <p className="py-10 text-center text-sm text-black/50">Say hi to {otherName}! Maybe mention what your kid is into this week.</p>
+          <p className="py-10 text-center text-sm text-white/50">Say hi to {otherName}! Maybe mention what your kid is into this week.</p>
         )}
         {messages.map((m) => {
           const mine = m.sender_family === myFamilyId;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <p className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm ${mine ? "bg-brand text-white" : "bg-black/5"}`}>{m.body}</p>
+              <p className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm ${mine ? "bg-gradient-to-r from-brand to-mint text-black" : "bg-white/5"}`}>{m.body}</p>
             </div>
           );
         })}

@@ -27,10 +27,10 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Your playdates</h1>
-      {fresh && <p className="card bg-brand-soft text-brand-dark">Booked! Your families have been invited and their shares are on the way.</p>}
+      <h1 className="text-4xl font-bold tracking-tight">Your playdates</h1>
+      {fresh && <p className="card bg-brand/10 text-brand-light">Booked! Your families have been invited and their shares are on the way.</p>}
       {rows.length === 0 && (
-        <div className="card text-black/60">
+        <div className="card text-white/60">
           Nothing booked yet. <Link className="font-semibold text-brand" href="/spaces">Browse spaces</Link>
         </div>
       )}
@@ -45,20 +45,20 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <Link href={`/spaces/${b.space.id}`} className="text-lg font-semibold hover:text-brand">{b.space.name}</Link>
-                  <p className="text-sm text-black/60">{fmt.format(new Date(b.starts_at))} · {b.hours} hr · {b.space.neighbourhood}</p>
+                  <p className="text-sm text-white/60">{fmt.format(new Date(b.starts_at))} · {b.hours} hr · {b.space.neighbourhood}</p>
                 </div>
                 <p className="text-right text-sm">
                   <span className="font-semibold">₹{paidTotal.toLocaleString("en-IN")}</span> of ₹{b.total_price.toLocaleString("en-IN")} paid
                 </p>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-black/5">
-                <div className="h-full bg-brand" style={{ width: `${(paidTotal / b.total_price) * 100}%` }} />
+              <div className="h-2 overflow-hidden rounded-full bg-white/5">
+                <div className="h-full rounded-full bg-gradient-to-r from-brand to-mint transition-all duration-700" style={{ width: `${(paidTotal / b.total_price) * 100}%` }} />
               </div>
               <ul className="grid gap-1 text-sm sm:grid-cols-2">
                 {b.shares.map((s) => (
-                  <li key={s.family_id} className="flex justify-between rounded-lg bg-black/[0.03] px-3 py-1.5">
+                  <li key={s.family_id} className="flex justify-between rounded-lg bg-white/[0.04] px-3 py-1.5">
                     <span>{s.family_id === family.id ? "You" : s.family.parent_name}{s.family_id === b.organiser_family && " (organiser)"}</span>
-                    <span className={s.paid ? "text-brand" : "text-black/50"}>₹{s.share} {s.paid ? "✓ paid" : "pending"}</span>
+                    <span className={s.paid ? "text-brand" : "text-white/50"}>₹{s.share} {s.paid ? "✓ paid" : "pending"}</span>
                   </li>
                 ))}
               </ul>
@@ -68,7 +68,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                 </form>
               )}
               {past && !myReview && (
-                <form action={review.bind(null, b.id)} className="flex flex-wrap items-end gap-3 border-t border-black/5 pt-3">
+                <form action={review.bind(null, b.id)} className="flex flex-wrap items-end gap-3 border-t border-white/10 pt-3">
                   <div>
                     <label className="label" htmlFor={`r-${b.id}`}>How was the space?</label>
                     <select id={`r-${b.id}`} name="rating" className="input" defaultValue="5">
@@ -76,19 +76,19 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                     </select>
                   </div>
                   <label className="flex items-center gap-2 pb-2.5 text-sm">
-                    <input type="checkbox" name="again" defaultChecked className="h-4 w-4 accent-[#2f7d74]" /> Would meet these families again
+                    <input type="checkbox" name="again" defaultChecked className="h-4 w-4 accent-[#a78bfa]" /> Would meet these families again
                   </label>
                   <input name="notes" className="input flex-1" placeholder="Anything other parents should know?" />
                   <button className="btn">Save review</button>
                 </form>
               )}
-              {myReview && <p className="text-sm text-black/55">You rated this {"★".repeat(myReview.space_rating)}</p>}
+              {myReview && <p className="text-sm text-white/55">You rated this {"★".repeat(myReview.space_rating)}</p>}
             </article>
           );
         })}
       </div>
       <form action="/auth/signout" method="post" className="pt-8">
-        <button className="text-sm text-black/50 underline">Sign out</button>
+        <button className="text-sm text-white/50 underline">Sign out</button>
       </form>
     </div>
   );

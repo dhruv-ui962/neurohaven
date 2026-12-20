@@ -23,17 +23,17 @@ export default async function SpacePage({ params }: { params: Promise<{ id: stri
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_360px]">
       <section className="space-y-4">
-        <Link href="/spaces" className="text-sm text-black/50">← All spaces</Link>
+        <Link href="/spaces" className="text-sm text-white/50">← All spaces</Link>
         <SpaceArt space={space} className="h-56" />
         <div>
-          <h1 className="text-3xl font-bold">{space.name}</h1>
-          <p className="text-black/60">{space.neighbourhood} · hosted by {space.host_name} · ★ {space.rating} · up to {space.capacity} people</p>
+          <h1 className="text-4xl font-bold tracking-tight">{space.name}</h1>
+          <p className="text-white/60">{space.neighbourhood} · hosted by {space.host_name} · ★ {space.rating} · up to {space.capacity} people</p>
         </div>
         <SensoryFacts space={space} />
-        <p className="text-black/75">{space.description}</p>
+        <p className="text-white/75">{space.description}</p>
       </section>
       <aside className="card h-fit space-y-4">
-        <p className="text-2xl font-bold">₹{space.price_per_hour}<span className="text-base font-normal text-black/50"> / hour</span></p>
+        <p className="text-2xl font-bold">₹{space.price_per_hour}<span className="text-base font-normal text-white/50"> / hour</span></p>
         <BookingForm spaceId={space.id} price={space.price_per_hour} friends={friends} verified={family.verification === "verified"} tomorrow={tomorrowIST()} />
       </aside>
     </div>

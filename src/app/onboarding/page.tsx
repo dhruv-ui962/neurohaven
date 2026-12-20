@@ -12,8 +12,8 @@ export default async function Onboarding() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">{family ? "Your family profile" : "Let's set up your family"}</h1>
-        <p className="mt-1 text-black/60">
+        <h1 className="text-4xl font-bold tracking-tight">{family ? "Your family profile" : "Let's set up your family"}</h1>
+        <p className="mt-1 text-white/60">
           This takes about two minutes. We use it to find families your kid is likely to click with.
         </p>
       </div>
@@ -21,7 +21,7 @@ export default async function Onboarding() {
       {family && (
         <div className="card flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm text-black/60">Verification</p>
+            <p className="text-sm text-white/60">Verification</p>
             <VerificationBadge level={family.verification} />
           </div>
           {family.verification === "pending" && (
@@ -58,7 +58,7 @@ export default async function Onboarding() {
         <section className="card space-y-5">
           <div>
             <h2 className="text-lg font-semibold">Your child&apos;s play profile</h2>
-            <p className="text-sm text-black/60">No diagnosis needed here, just what helps them have a good time.</p>
+            <p className="text-sm text-white/60">No diagnosis needed here, just what helps them have a good time.</p>
           </div>
           <input type="hidden" name="child_id" value={child?.id ?? ""} />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -110,14 +110,14 @@ export default async function Onboarding() {
         </section>
 
         {(!family || family.verification === "community") && (
-          <section className="card space-y-3 bg-brand-soft/50">
+          <section className="card space-y-3 bg-brand/10">
             <h2 className="text-lg font-semibold">Get verified (needed to book spaces)</h2>
-            <p className="text-sm text-black/70">
+            <p className="text-sm text-white/70">
               To keep everyone safe, a clinician, therapist or school confirms your family directly with us. We never
               ask you to upload or store medical documents. You can chat with families while you wait.
             </p>
             <label className="flex items-center gap-2 text-sm font-medium">
-              <input type="checkbox" name="verify" defaultChecked className="h-4 w-4 accent-[#2f7d74]" />
+              <input type="checkbox" name="verify" defaultChecked className="h-4 w-4 accent-[#a78bfa]" />
               Request verification
             </label>
           </section>
@@ -137,7 +137,7 @@ function Scale({ name, label, value, describe }: { name: string; label: string; 
         {[1, 2, 3, 4, 5].map((n) => (
           <label key={n} className="cursor-pointer">
             <input type="radio" name={name} value={n} defaultChecked={value === n} className="peer sr-only" />
-            <span className="block rounded-xl px-2 py-2 text-center text-xs ring-1 ring-black/10 peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand">
+            <span className="block rounded-2xl px-2 py-2 text-center text-xs ring-1 ring-white/10 peer-checked:bg-gradient-to-r peer-checked:from-brand peer-checked:to-mint peer-checked:text-black peer-checked:ring-transparent peer-focus-visible:ring-2 peer-focus-visible:ring-brand">
               {describe(n)}
             </span>
           </label>
@@ -152,8 +152,8 @@ function Toggle({ name, value, checked, tone = "brand" }: { name: string; value:
     <label className="cursor-pointer">
       <input type="checkbox" name={name} value={value} defaultChecked={checked} className="peer sr-only" />
       <span
-        className={`block rounded-full px-3 py-1.5 text-sm ring-1 ring-black/10 peer-focus-visible:ring-2 peer-focus-visible:ring-brand ${
-          tone === "sun" ? "peer-checked:bg-sun peer-checked:text-black" : "peer-checked:bg-brand peer-checked:text-white"
+        className={`block rounded-full px-3 py-1.5 text-sm ring-1 ring-white/10 peer-focus-visible:ring-2 peer-focus-visible:ring-brand ${
+          tone === "sun" ? "peer-checked:bg-sun peer-checked:text-black peer-checked:ring-transparent" : "peer-checked:bg-gradient-to-r peer-checked:from-brand peer-checked:to-mint peer-checked:text-black peer-checked:ring-transparent"
         }`}
       >
         {value}

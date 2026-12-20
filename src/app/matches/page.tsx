@@ -38,8 +38,8 @@ export default async function Matches() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">Families for {myChild.first_name}</h1>
-        <p className="mt-1 text-black/60">
+        <h1 className="text-4xl font-bold tracking-tight">Families for {myChild.first_name}</h1>
+        <p className="mt-1 text-white/60">
           Ranked by shared interests, sensory fit, age and distance. Connect with anyone who looks right, and you can
           chat once you both say yes.
         </p>
@@ -57,7 +57,7 @@ export default async function Matches() {
       )}
 
       {feed.length === 0 ? (
-        <div className="card text-center text-black/60">
+        <div className="card text-center text-white/60">
           You&apos;ve seen everyone nearby for now. <Link className="font-semibold text-brand" href="/connections">Go to your chats</Link>
         </div>
       ) : (
@@ -74,10 +74,10 @@ export default async function Matches() {
 function MatchCard({ match, mine, incoming }: { match: MatchResult; mine: Child; incoming?: boolean }) {
   const kid = match.family.children![0];
   return (
-    <article className="card flex flex-col gap-3">
+    <article className="card card-hover flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-medium text-black/50">
+          <p className="text-xs font-medium text-white/50">
             {match.km != null ? `${match.km} km away` : match.family.neighbourhood} · {match.family.neighbourhood}
           </p>
           <h3 className="text-lg font-semibold">
@@ -85,25 +85,25 @@ function MatchCard({ match, mine, incoming }: { match: MatchResult; mine: Child;
           </h3>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold text-brand">{match.score}%</p>
-          <p className="text-[10px] uppercase tracking-wide text-black/40">match</p>
+          <p className="gradient-text text-3xl font-bold">{match.score}%</p>
+          <p className="text-[10px] uppercase tracking-wide text-white/40">match</p>
         </div>
       </div>
       <VerificationBadge level={match.family.verification} />
-      <div className="min-h-16 rounded-xl bg-brand-soft/60 p-3 text-sm italic text-black/75">
-        <Suspense fallback={<span className="animate-pulse text-black/40">Working out why they might click…</span>}>
+      <div className="min-h-16 rounded-2xl bg-gradient-to-br from-brand/15 to-mint/5 p-4 text-sm italic ring-1 ring-white/5 text-white/75">
+        <Suspense fallback={<span className="animate-pulse text-white/40">Working out why they might click…</span>}>
           <Why a={mine} b={kid} shared={match.sharedInterests} />
         </Suspense>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {kid.interests.map((i) => (
-          <span key={i} className={`chip ${match.sharedInterests.includes(i) ? "!bg-brand !text-white" : ""}`}>{i}</span>
+          <span key={i} className={`chip ${match.sharedInterests.includes(i) ? "!bg-mint/15 !text-mint !ring-mint/30" : ""}`}>{i}</span>
         ))}
       </div>
-      <p className="text-xs text-black/55">
+      <p className="text-xs text-white/55">
         {noiseLabel(kid.noise_tolerance)} · {crowdLabel(kid.crowd_tolerance)} · {kid.communication}
       </p>
-      {match.family.bio && <p className="text-sm text-black/70">&ldquo;{match.family.bio}&rdquo;</p>}
+      {match.family.bio && <p className="text-sm text-white/70">&ldquo;{match.family.bio}&rdquo;</p>}
       <div className="mt-auto flex gap-2 pt-2">
         <form action={skip.bind(null, match.family.id)} className="flex-1">
           <button className="btn-ghost w-full">Not now</button>

@@ -13,7 +13,7 @@ export default function BookingForm({ spaceId, price, friends, verified, tomorro
 
   if (!verified) {
     return (
-      <p className="rounded-xl bg-sun/20 p-3 text-sm">
+      <p className="rounded-2xl bg-sun/10 p-3 text-sun text-sm">
         Booking is for verified families. <Link href="/onboarding" className="font-semibold text-brand">Finish verification</Link> to book.
       </p>
     );
@@ -40,7 +40,7 @@ export default function BookingForm({ spaceId, price, friends, verified, tomorro
       <fieldset>
         <legend className="label">Invite families to split the cost</legend>
         {friends.length === 0 ? (
-          <p className="text-sm text-black/55">Connect with families first and they&apos;ll show up here.</p>
+          <p className="text-sm text-white/55">Connect with families first and they&apos;ll show up here.</p>
         ) : (
           <div className="space-y-1.5">
             {friends.map((f) => (
@@ -49,7 +49,7 @@ export default function BookingForm({ spaceId, price, friends, verified, tomorro
                   type="checkbox"
                   name="families"
                   value={f.id}
-                  className="h-4 w-4 accent-[#2f7d74]"
+                  className="h-4 w-4 accent-[#a78bfa]"
                   onChange={(e) => setPicked((p) => (e.target.checked ? [...p, f.id] : p.filter((x) => x !== f.id)))}
                 />
                 {f.label}
@@ -58,16 +58,16 @@ export default function BookingForm({ spaceId, price, friends, verified, tomorro
           </div>
         )}
       </fieldset>
-      <div className="rounded-xl bg-brand-soft/60 p-3 text-sm">
+      <div className="rounded-2xl bg-brand/10 p-3 text-sm">
         <div className="flex justify-between"><span>₹{price} × {hours} hr</span><span>₹{total.toLocaleString("en-IN")}</span></div>
         <div className="flex justify-between"><span>Split between {families} famil{families > 1 ? "ies" : "y"}</span><span /></div>
-        <div className="mt-1 flex justify-between text-base font-bold text-brand-dark">
+        <div className="mt-1 flex justify-between text-base font-bold text-brand-light">
           <span>Your share</span><span>₹{(Math.floor(total / families) + (total % families)).toLocaleString("en-IN")}</span>
         </div>
       </div>
-      {state.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}
+      {state.error && <p className="rounded-2xl bg-red-500/10 p-3 text-sm text-red-300">{state.error}</p>}
       <button className="btn w-full" disabled={pending}>{pending ? "Booking…" : "Book and send invites"}</button>
-      <p className="text-center text-xs text-black/45">Demo: no real payment is taken.</p>
+      <p className="text-center text-xs text-white/45">Demo: no real payment is taken.</p>
     </form>
   );
 }

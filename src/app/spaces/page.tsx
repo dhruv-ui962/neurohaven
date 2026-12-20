@@ -29,8 +29,8 @@ export default async function Spaces({ searchParams }: { searchParams: Promise<S
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Sensory-friendly spaces</h1>
-        <p className="mt-1 text-black/60">Private bookings only, so your group has the place to itself. Split the cost with your families.</p>
+        <h1 className="text-4xl font-bold tracking-tight">Sensory-friendly spaces</h1>
+        <p className="mt-1 text-white/60">Private bookings only, so your group has the place to itself. Split the cost with your families.</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {filters.map(([k, label]) => {
@@ -38,13 +38,13 @@ export default async function Spaces({ searchParams }: { searchParams: Promise<S
           if (sp[k]) next.delete(k);
           else next.set(k, "1");
           return (
-            <Link key={k} href={`/spaces?${next}`} className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-black/10 ${sp[k] ? "bg-brand text-white" : "bg-white"}`}>
+            <Link key={k} href={`/spaces?${next}`} className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-white/10 ${sp[k] ? "bg-gradient-to-r from-brand to-mint text-black" : "bg-white/[0.04] hover:bg-white/10"}`}>
               {label}
             </Link>
           );
         })}
       </div>
-      {spaces.length === 0 && <p className="card text-black/60">No spaces match those filters.</p>}
+      {spaces.length === 0 && <p className="card text-white/60">No spaces match those filters.</p>}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {spaces.map(({ s, km }) => (
           <Link key={s.id} href={`/spaces/${s.id}`} className="card flex flex-col gap-3 transition hover:ring-brand/40">
@@ -52,9 +52,9 @@ export default async function Spaces({ searchParams }: { searchParams: Promise<S
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="font-semibold leading-snug">{s.name}</h3>
-                <p className="text-xs text-black/55">{s.neighbourhood}{km != null && ` · ${km.toFixed(1)} km`} · ★ {s.rating}</p>
+                <p className="text-xs text-white/55">{s.neighbourhood}{km != null && ` · ${km.toFixed(1)} km`} · ★ {s.rating}</p>
               </div>
-              <p className="whitespace-nowrap text-sm font-semibold">₹{s.price_per_hour}<span className="font-normal text-black/50">/hr</span></p>
+              <p className="whitespace-nowrap text-sm font-semibold">₹{s.price_per_hour}<span className="font-normal text-white/50">/hr</span></p>
             </div>
             <SensoryFacts space={s} />
           </Link>

@@ -45,12 +45,12 @@ export default function LoginForm() {
           <label className="label" htmlFor="password">Password</label>
           <input id="password" className="input" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
-        {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        {info && <p className="rounded-xl bg-brand-soft p-3 text-sm text-brand-dark">{info}</p>}
+        {error && <p className="rounded-2xl bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
+        {info && <p className="rounded-2xl bg-brand/10 p-3 text-sm text-brand-light">{info}</p>}
         <button className="btn w-full" disabled={busy}>
           {busy ? "One moment…" : mode === "signup" ? "Sign up" : "Sign in"}
         </button>
-        <p className="text-center text-sm text-black/60">
+        <p className="text-center text-sm text-white/60">
           {mode === "signup" ? "Already have an account?" : "New here?"}{" "}
           <button type="button" className="font-semibold text-brand" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
             {mode === "signup" ? "Sign in" : "Create an account"}
