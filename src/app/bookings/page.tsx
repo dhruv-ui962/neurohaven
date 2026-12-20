@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import Link from "next/link";
 import { requireFamily } from "@/lib/data";
 import { payShare, review } from "./actions";
@@ -64,7 +65,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
               </ul>
               {mine && !mine.paid && (
                 <form action={payShare.bind(null, b.id)}>
-                  <button className="btn">Pay my share · ₹{mine.share} (demo)</button>
+                  <SubmitButton pendingText="Paying">Pay my share · ₹{mine.share} (demo)</SubmitButton>
                 </form>
               )}
               {past && !myReview && (
@@ -79,7 +80,7 @@ export default async function Bookings({ searchParams }: { searchParams: Promise
                     <input type="checkbox" name="again" defaultChecked className="h-4 w-4 accent-[#a78bfa]" /> Would meet these families again
                   </label>
                   <input name="notes" className="input flex-1" placeholder="Anything other parents should know?" />
-                  <button className="btn">Save review</button>
+                  <SubmitButton pendingText="Saving">Save review</SubmitButton>
                 </form>
               )}
               {myReview && <p className="text-sm text-white/55">You rated this {"★".repeat(myReview.space_rating)}</p>}

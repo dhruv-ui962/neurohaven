@@ -36,11 +36,12 @@ export async function book(spaceId: string, _prev: BookState, formData: FormData
   const base = Math.floor(total / all.length);
   const remainder = total - base * all.length; // organiser covers the odd rupees
 
-  const { data: booking, error } = await supabase
+  // Generate the id here: reading the new row back in the same request isn't allowed by the
+  // booking visibility rule until its share rows exist.
+  const booking = { id: crypto.randomUUID() };
+  const { error } = await supabase
     .from("bookings")
-    .insert({ space_id: spaceId, organiser_family: family.id, starts_at: startsAt.toISOString(), hours, total_price: total })
-    .select("id")
-    .single();
+    .insert({ id: booking.id, space_id: spaceId, organiser_family: family.id, starts_at: startsAt.toISOString(), hours, total_price: total });
   if (error) return { error: error.message };
 
   // Demo families pay instantly so the demo shows the split completing.

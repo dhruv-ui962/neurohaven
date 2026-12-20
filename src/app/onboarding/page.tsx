@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import { requireFamily } from "@/lib/data";
 import { AVOID, COMMUNICATION, INTERESTS } from "@/lib/types";
 import { NEIGHBOURHOODS } from "@/lib/places";
@@ -26,7 +27,7 @@ export default async function Onboarding() {
           </div>
           {family.verification === "pending" && (
             <form action={simulateVerification}>
-              <button className="btn-ghost text-xs">Demo: simulate clinician confirmation</button>
+              <SubmitButton className="btn-ghost text-xs" pendingText="Confirming">Demo: simulate clinician confirmation</SubmitButton>
             </form>
           )}
         </div>
@@ -123,7 +124,7 @@ export default async function Onboarding() {
           </section>
         )}
 
-        <button className="btn w-full sm:w-auto">{family ? "Save profile" : "Find my matches"}</button>
+        <SubmitButton className="btn w-full sm:w-auto" pendingText="Saving">{family ? "Save profile" : "Find my matches"}</SubmitButton>
       </form>
     </div>
   );

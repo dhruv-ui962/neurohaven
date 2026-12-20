@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import Link from "next/link";
 import { book, type BookState } from "./actions";
 
@@ -20,7 +20,15 @@ export default function BookingForm({ spaceId, price, friends, verified, tomorro
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        // Submit manually so React doesn't reset the fields when the server returns an error.
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+    >
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="label" htmlFor="date">Date</label>

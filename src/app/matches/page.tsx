@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireFamily } from "@/lib/data";
@@ -106,10 +107,10 @@ function MatchCard({ match, mine, incoming }: { match: MatchResult; mine: Child;
       {match.family.bio && <p className="text-sm text-white/70">&ldquo;{match.family.bio}&rdquo;</p>}
       <div className="mt-auto flex gap-2 pt-2">
         <form action={skip.bind(null, match.family.id)} className="flex-1">
-          <button className="btn-ghost w-full">Not now</button>
+          <SubmitButton className="btn-ghost w-full">Not now</SubmitButton>
         </form>
         <form action={connect.bind(null, match.family.id)} className="flex-1">
-          <button className="btn w-full">{incoming ? "Accept" : "Connect"}</button>
+          <SubmitButton className="btn w-full" pendingText="Connecting">{incoming ? "Accept" : "Connect"}</SubmitButton>
         </form>
       </div>
     </article>
