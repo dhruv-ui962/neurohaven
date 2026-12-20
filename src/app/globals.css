@@ -52,3 +52,36 @@ body {
 }
 
 select.input option { background: #12121a; }
+
+/* ---------- waves and scroll motion ---------- */
+@theme inline {
+  --font-display: var(--font-unbounded), var(--font-geist-sans), sans-serif;
+}
+
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1600px); }
+}
+.wave-drift { animation: wave-drift 40s linear infinite; will-change: transform; }
+.wave-parallax { transform: translateY(calc(var(--sy, 0) * var(--p) * -1px)); }
+
+.reveal { opacity: 0; transform: translateY(40px); filter: blur(6px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease; }
+.reveal.is-shown { opacity: 1; transform: none; filter: none; }
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.page-in { animation: page-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+html { scroll-behavior: smooth; }
+
+/* Calm mode: respect the OS "reduce motion" setting, important for sensory-sensitive users. */
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift, .card, .page-in { animation: none !important; }
+  .wave-parallax { transform: none; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
